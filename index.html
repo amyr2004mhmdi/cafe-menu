@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="منوی کافه دارچین؛ قهوه، نوشیدنی و دسر">
+  <title>کافه دارچین | منوی کافه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="کافه دارچین">
+      <span class="brand-mark">D</span>
+      <span>دارچین<small>کافه و قهوه</small></span>
+    </a>
+    <nav class="main-nav" aria-label="منوی اصلی">
+      <a href="#home">خانه</a>
+      <a href="#menu">منوی ما</a>
+      <a href="#about">درباره کافه</a>
+      <a href="#contact">تماس</a>
+    </nav>
+    <a class="header-order" href="#menu">دیدن منو <span>←</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <span class="eyebrow">یک مکث خوش‌طعم در روزت</span>
+        <h1>قهوه خوب،<br><em>حال خوب‌تر.</em></h1>
+        <p>برای لحظه‌هایی که دلت یک فنجان آرامش می‌خواهد.</p>
+        <a class="primary-button" href="#menu">منوی کافه <span>←</span></a>
+      </div>
+      <div class="hero-note"><span class="note-line"></span> تازه دم شده، با عشق آماده شده</div>
+    </section>
+
+    <section class="intro section-wrap" id="about">
+      <div>
+        <span class="eyebrow dark-eyebrow">به دارچین خوش آمدید</span>
+        <h2>اینجا عطر قهوه<br>با آرامش گره خورده.</h2>
+      </div>
+      <p>ما در کافه دارچین، نوشیدنی‌ها و خوراکی‌های ساده و دوست‌داشتنی را با مواد تازه آماده می‌کنیم؛ برای قرارهای دوستانه، کارهای عقب‌افتاده یا چند دقیقه خلوت با خودت.</p>
+    </section>
+
+    <section class="menu-section section-wrap" id="menu">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow dark-eyebrow">انتخاب امروز تو</span>
+          <h2>منوی کافه</h2>
+        </div>
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="جست‌وجوی نوشیدنی..." aria-label="جست‌وجوی منو">
+        </label>
+      </div>
+
+      <div class="category-list" id="categoryList" aria-label="دسته‌بندی منو">
+        <button class="category-btn active" data-category="همه">همه</button>
+        <button class="category-btn" data-category="قهوه گرم">قهوه گرم</button>
+        <button class="category-btn" data-category="نوشیدنی سرد">نوشیدنی سرد</button>
+        <button class="category-btn" data-category="چای و دمنوش">چای و دمنوش</button>
+        <button class="category-btn" data-category="دسر">دسر</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+      <p class="empty-message" id="emptyMessage" hidden>موردی با این مشخصات پیدا نشد.</p>
+    </section>
+
+    <section class="quote-band">
+      <span>✳</span>
+      <p>«بعضی از بهترین گفتگوها، کنار یک فنجان قهوه شروع می‌شوند.»</p>
+      <span>✳</span>
+    </section>
+
+    <section class="visit section-wrap" id="contact">
+      <div>
+        <span class="eyebrow dark-eyebrow">منتظرت هستیم</span>
+        <h2>یک فنجان فاصله<br>تا دیدار دوباره.</h2>
+        <p>برای سفارش یا پرسیدن سؤال، با ما در ارتباط باش.</p>
+      </div>
+      <div class="visit-card">
+        <div class="visit-row"><span>ساعت کاری</span><strong>هر روز، ۹ تا ۲۳</strong></div>
+        <div class="visit-row"><span>نشانی</span><strong>نشانی کافه شما</strong></div>
+        <div class="visit-row"><span>تلفن</span><strong>۰۲۱-۱۲۳۴۵۶۷۸</strong></div>
+        <a class="primary-button dark-button" href="tel:02112345678">تماس با کافه <span>←</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#home"><span class="brand-mark">D</span><span>دارچین<small>کافه و قهوه</small></span></a>
+    <p>با عشق دم می‌کنیم. © ۱۴۰۵ کافه دارچین</p>
+    <a href="#home">بازگشت به بالا ↑</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
