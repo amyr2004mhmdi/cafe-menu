@@ -1,5 +1,5 @@
-// فهرست نمونه منو؛ بعداً می‌توان اطلاعات را از API بک‌اند دریافت کرد.
-const menuItems = [
+// فهرست نمونه منو؛ اگر بک‌اند در دسترس نباشد از همین داده‌ها استفاده می‌شود.
+let menuItems = [
   {
     id: 1, name: "اسپرسو", category: "قهوه گرم", price: 85000,
     description: "قهوه‌ای غلیظ با عطر و طعم ماندگار.",
@@ -52,6 +52,10 @@ const searchInput = document.getElementById("searchInput");
 const categoryList = document.getElementById("categoryList");
 const emptyMessage = document.getElementById("emptyMessage");
 const toast = document.getElementById("toast");
+
+// وقتی فرانت از روی سرور بک‌اند (پورت ۳۰۰۰) باز نشده، آدرس بک‌اند را مستقیم می‌زنیم
+const API_BASE =
+  location.hostname === "localhost" && location.port !== "3000" ? "http://localhost:3000" : "";
 
 let selectedCategory = "همه";
 let toastTimer;
@@ -156,4 +160,16 @@ mainNav.addEventListener("click", event => {
   }
 });
 
+async function loadMenuFromApi() {
+  try {
+    const response = await fetch(`${API_BASE}/api/menu`);
+    if (!response.ok) throw new Error("API error");
+    menuItems = await response.json();
+    renderMenu();
+  } catch (error) {
+    console.warn("بک‌اند در دسترس نیست؛ از داده‌های نمونه استفاده شد.", error);
+  }
+}
+
 renderMenu();
+loadMenuFromApi();
